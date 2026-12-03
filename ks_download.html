@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,12 +23,13 @@
     body {
       background-color: var(--bg-main);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, Helvetica, Arial, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
-      overflow: hidden;
+      min-height: 100vh;
+      padding: 24px;
     }
 
     .dashboard-card {
@@ -36,12 +38,12 @@
       border: 1px solid var(--border-primary);
       border-radius: 16px;
       width: 90%;
-      max-width: 440px; /* Slightly narrowed for a more balanced layout */
+      max-width: 440px;
       padding: 40px;
       box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
-      gap: 28px; /* Slightly increased gap for visual breathing room */
+      gap: 28px;
     }
 
     .brand-meta {
@@ -84,13 +86,11 @@
       width: 100%;
     }
 
-    /* Target the link directly as the flex child */
     .btn-row a {
       flex: 1;
       text-decoration: none;
     }
 
-    /* Direct styled button link layout */
     .cta-btn {
       width: 100%;
       background: var(--text-main);
@@ -103,18 +103,108 @@
       text-align: center;
       cursor: pointer;
       transition: all 0.2s ease;
-      display: block; /* Ensures total clickability within the container */
+      display: block;
     }
 
     .cta-btn:hover {
       background: #ffffff;
       box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
     }
+
+    /* Instructions Section */
+    .instructions {
+      border-top: 1px solid var(--border-primary);
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .instructions h2 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .instructions > p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .instruction-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      list-style: none;
+      counter-reset: instruction;
+    }
+
+    .instruction-list li {
+      counter-increment: instruction;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #d4d4d8;
+    }
+
+    .instruction-list li::before {
+      content: counter(instruction, decimal-leading-zero);
+      font-family: monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-primary);
+      border-radius: 6px;
+      padding: 3px 6px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+      .dashboard-card {
+        padding: 28px 22px;
+        width: 100%;
+      }
+
+      .brand-tag {
+        font-size: 0.8rem;
+      }
+
+      .version-badge {
+        font-size: 0.65rem;
+      }
+    }
+    /*====================Sub-ins========*/
+    .sub-instruction {
+      list-style: none;
+      margin-top: 12px;
+      margin-left: 4px;
+      padding-left: 14px;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sub-instruction li {
+      position: relative;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .sub-instruction li::before {
+      content: "—";
+      color: #52525b;
+      margin-right: 8px;
+    }
   </style>
 </head>
 <body>
 
 <div class="dashboard-card">
+
   <div class="brand-meta">
     <span class="brand-tag">KS.package // Center</span>
     <span class="version-badge">Build V24.01.2014</span>
@@ -122,11 +212,10 @@
 
   <div class="content-group">
     <h1>Download your KS package</h1>
-    <p>Download the Editor Studio(VibeCraft) via the KS package.</p>
+    <p>Download the Editor Studio (VibeCraft) via the KS package.</p>
   </div>
 
   <div class="btn-row">
-    <!-- If the ZIP files are in the exact same folder as this HTML file -->
     <a href="VibeCraft/VibeCraft.windows.zip" download>
       <button type="button" class="cta-btn">Windows</button>
     </a>
@@ -134,6 +223,31 @@
     <a href="VibeCraft/VibeCraft.macOS.zip" download>
       <button type="button" class="cta-btn">macOS</button>
     </a>
+  </div>
+
+  <div class="instructions">
+
+    <div>
+      <h2>Download Instructions</h2>
+      <p style="margin-top: 6px;">
+        Follow these steps to install and launch VibeCraft.
+      </p>
+    </div>
+
+    <ol class="instruction-list">
+      <li>Depending on you OS, choose and download the specific files</li>
+
+      <li>After downloading, Extract the ZIP file and open the [Application] folder</li>
+
+      <li>Cilck the installer,
+        <ul class="sub-instruction">
+          <li>If the installer is blocked by your anti-virus software, Exit the [Application] folder and open the [KS.package ERR_(Version Name)] in your desired web browser and stert crafting!</li>
+          <li>If the installer opens up as a setup wizard, fill in the details, download, launch and start Crafting!</li>
+        </ul>
+      </li>
+
+    </ol>
+
   </div>
 
 </div>
